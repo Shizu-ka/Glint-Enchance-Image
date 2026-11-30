@@ -2,7 +2,8 @@
 
 A photo enhancer that runs in the browser. It turns blurry photos into sharp HD ones, and no photo ever leaves the device.
 
-**This website is static.** It is made only of HTML, CSS and JavaScript files. There is no server code, no database, no build step and no account system, so it runs on any host that can serve files, including GitHub Pages.
+## This website is static. 
+It is made only of HTML, CSS and JavaScript files. There is no server code, no database, no build step and no account system, so it runs on any host that can serve files, including GitHub Pages.
 
 <img width="2880" height="2046" alt="glint-home-full-page" src="https://github.com/user-attachments/assets/15c49221-dfba-49d0-b6c4-36c622bedf4b" />
 
