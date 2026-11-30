@@ -4,7 +4,8 @@ A photo enhancer that runs in the browser. It turns blurry photos into sharp HD 
 
 **This website is static.** It is made only of HTML, CSS and JavaScript files. There is no server code, no database, no build step and no account system, so it runs on any host that can serve files, including GitHub Pages.
 
-![Glint home page](assets/screenshot-home.jpg)
+<img width="2880" height="2046" alt="glint-home-full-page" src="https://github.com/user-attachments/assets/15c49221-dfba-49d0-b6c4-36c622bedf4b" />
+
 
 ## What it does
 
@@ -17,7 +18,8 @@ A photo enhancer that runs in the browser. It turns blurry photos into sharp HD 
 - **Batch work.** Open many photos, copy edits from one to the others, download everything as one ZIP.
 - **Export.** JPG, PNG or WebP, with a quality setting and an optional size limit. Copy to clipboard also works.
 
-![Glint editor](assets/screenshot-editor.jpg)
+<img width="2880" height="1800" alt="glint-editor" src="https://github.com/user-attachments/assets/f58eb1a3-654a-4546-ae6d-fe860a4eeb07" />
+
 
 ## Put it on GitHub Pages
 
