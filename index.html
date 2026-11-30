@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glint · Turn blurry photos into HD</title>
+<meta name="description" content="Turn blurry, low-resolution photos into sharp HD in your browser. One-click enhance, sharpening, noise cleanup and AI upscaling up to 4x. Nothing is uploaded.">
+<meta name="theme-color" content="#07070B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-empty">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BE4FF"/><stop offset=".52" stop-color="#8B6CFF"/><stop offset="1" stop-color="#FF3DB5"/></linearGradient>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 2.5V17h14.5M2.5 7H17v14.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4.5 10.5 9 15M5 10.5h9.5a5 5 0 010 10H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 6l4.5 4.5L15 15M19 10.5H9.5a5 5 0 000 10H13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 2.5v19"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-rotl" viewBox="0 0 24 24"><path d="M4 4.5v5h5"/><path d="M4.5 9.5A8 8 0 1 1 6.3 17.7"/></symbol>
+    <symbol id="i-rotr" viewBox="0 0 24 24"><path d="M20 4.5v5h-5"/><path d="M19.5 9.5A8 8 0 1 0 17.7 17.7"/></symbol>
+    <symbol id="i-fliph" viewBox="0 0 24 24"><path d="M12 3v18M8.5 7.5L4 12l4.5 4.5zM15.5 7.5L20 12l-4.5 4.5z"/></symbol>
+    <symbol id="i-flipv" viewBox="0 0 24 24"><path d="M3 12h18M7.5 8.5L12 4l4.5 4.5zM7.5 15.5L12 20l4.5-4.5z"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5"/><path d="M19.4 10A8 8 0 005.6 7.5L4 9M4.6 14a8 8 0 0013.8 2.5L20 15"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0013 3.5H6A2.5 2.5 0 003.5 6v7A2.5 2.5 0 006 15.5h2.5"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3.5l9 4.5-9 4.5L3 8z"/><path d="M3 12.5l9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></symbol>
+    <symbol id="i-looks" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></symbol>
+    <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 4v4.5H8"/><path d="M3.9 8.5A8.5 8.5 0 1 1 3.5 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4.5 4"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <button class="logo neon" id="btnLogo" type="button" aria-label="Glint, go to the home page" title="Home">Glint</button>
+  <div class="top-group app-only">
+    <button class="tb" id="btnHome" type="button" title="Back to the home page. Your photos stay open"><svg><use href="#i-home"/></svg><span>Home</span></button>
+    <span class="tsep"></span>
+    <button class="ib" id="btnUndo" type="button" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg></button>
+    <button class="ib" id="btnRedo" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg><use href="#i-redo"/></svg></button>
+    <button class="tb" id="btnResetTop" type="button" title="Remove every edit and return to the original photo"><svg><use href="#i-reset"/></svg><span>Reset all</span></button>
+  </div>
+  <div class="fileinfo app-only" id="fileInfo"></div>
+  <div class="top-right">
+    <span class="privacy landing-only"><svg class="ic"><use href="#i-lock"/></svg>Photos never leave your device</span>
+    <button class="btn primary landing-only" id="btnBack" type="button" hidden><span></span></button>
+    <button class="chip app-only" id="btnSplit" type="button" aria-pressed="true" aria-label="Split view" title="Split view (S)"><svg><use href="#i-split"/></svg><span>Split view</span></button>
+    <button class="chip app-only" id="btnHold" type="button" aria-label="Hold for original" title="Hold to see the original (\)"><svg><use href="#i-eye"/></svg><span>Hold for original</span></button>
+    <button class="ib app-only" id="btnKeys" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+    <button class="tb app-only" id="btnClose" type="button" title="Close this photo. The file on your device is not touched"><svg><use href="#i-x"/></svg><span>Close photo</span></button>
+    <button class="btn" id="btnOpen" type="button"><svg><use href="#i-plus"/></svg><span id="openLabel">Open photos</span></button>
+    <button class="btn primary app-only" id="btnDownloadTop" type="button"><svg><use href="#i-down"/></svg>Download</button>
+  </div>
+</header>
+
+<main class="landing landing-only" id="landing">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Photo enhancer that runs in your browser</p>
+      <h1>Turn <span class="dull">blurry</span> photos into <span class="neon">HD</span></h1>
+      <p class="lede">Reduce blur, clean up noise and upscale up to 4× with AI, then fine-tune light and color. Nothing is uploaded, so your photos never leave this device</p>
+      <div class="hero-cta">
+        <button class="btn primary big" id="btnBackHero" type="button" hidden><span></span></button>
+        <button class="btn primary big" id="btnChoose" type="button"><svg><use href="#i-image"/></svg>Choose photos</button>
+        <button class="btn big" id="btnSample" type="button">Try the sample</button>
+      </div>
+      <p class="hint">Or drop photos anywhere on this page, or paste one with <kbd>Ctrl</kbd> <kbd>V</kbd></p>
+    </div>
+    <div class="demo-wrap">
+      <div class="demo" id="demo">
+        <canvas id="demoBefore" aria-hidden="true"></canvas>
+        <canvas id="demoAfter" class="after" aria-hidden="true"></canvas>
+        <span class="tag tag-before">Before</span>
+        <span class="tag tag-after">After</span>
+        <div class="divider" id="demoDivider" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="grip"><svg><use href="#i-arrows"/></svg></span></div>
+      </div>
+      <p class="demo-cap"><i></i><span id="demoCap">Loading the sample</span></p>
+    </div>
+  </div>
+  <ul class="features">
+    <li><svg><use href="#i-spark"/></svg><b>One-click enhance</b><span>Measures the blur in each photo and corrects it, along with noise, flat light and color cast</span></li>
+    <li><svg><use href="#i-expand"/></svg><b>AI upscale 2× and 4×</b><span>Rebuilds edges and texture so small photos hold up at HD sizes. The model runs on your device</span></li>
+    <li><svg><use href="#i-sliders"/></svg><b>Full manual control</b><span>Deblur, Sharpen, Denoise and 15 more sliders, a tone curve and a live RGB histogram</span></li>
+    <li><svg><use href="#i-looks"/></svg><b>13 looks</b><span>Vivid, Portrait, Cinema, Neon, Noir and more, each with its own strength</span></li>
+    <li><svg><use href="#i-crop"/></svg><b>Crop, rotate, flip</b><span>Free crop or fixed ratios such as 1:1, 4:5 and 16:9</span></li>
+    <li><svg><use href="#i-stack"/></svg><b>Batch export</b><span>Open many photos, sync your edits, download everything as one ZIP</span></li>
+  </ul>
+</main>
+
+<main class="app app-only" id="app">
+  <section class="stage" id="stage" aria-label="Photo">
+    <canvas id="cvBefore"></canvas>
+    <canvas id="cvAfter" class="after"></canvas>
+    <span class="tag tag-before" id="tagBefore">Before</span>
+    <span class="tag tag-after" id="tagAfter">After</span>
+    <div class="divider" id="divider" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="grip"><svg><use href="#i-arrows"/></svg></span></div>
+
+    <div class="cropbox" id="cropbox" hidden>
+      <i></i><i></i><i></i><i></i>
+      <b data-h="nw"></b><b data-h="n"></b><b data-h="ne"></b><b data-h="e"></b><b data-h="se"></b><b data-h="s"></b><b data-h="sw"></b><b data-h="w"></b>
+      <output class="glass" id="cropSize"></output>
+    </div>
+
+    <div class="strip glass" id="strip" hidden></div>
+    <div class="viewbar glass" id="viewbar">
+      <button type="button" id="zFit">Fit</button>
+      <button type="button" id="z100">100%</button>
+      <span class="sep"></span>
+      <button type="button" id="zOut" aria-label="Zoom out">&minus;</button>
+      <output id="zVal">100%</output>
+      <button type="button" id="zIn" aria-label="Zoom in">+</button>
+    </div>
+
+    <div class="busy" id="busy">
+      <div class="scan"></div>
+      <div class="busy-box glass">
+        <div class="busy-label"><span id="busyLabel"></span><span id="busyPct"></span></div>
+        <div class="track"><div class="fill" id="busyFill"></div></div>
+        <button class="btn" id="busyCancel" type="button" hidden>Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Tools">
+    <section class="tab" id="tab-enhance">
+      <h2>Enhance</h2>
+      <div class="tip" id="tip">
+        <p><b>Auto enhance is already on.</b> Drag the line on the photo to compare before and after. Use Reset all to return to the original</p>
+        <button class="ib" id="tipClose" type="button" aria-label="Hide this tip"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <button class="btn primary wide" id="btnAuto" type="button"><svg><use href="#i-spark"/></svg>Auto enhance</button>
+      <div class="row">
+        <button class="btn" id="btnReset" type="button" title="Remove every edit and return to the original photo"><svg><use href="#i-reset"/></svg>Reset all</button>
+        <button class="btn" id="btnClosePanel" type="button" title="Close this photo. The file on your device is not touched"><svg><use href="#i-x"/></svg>Close photo</button>
+      </div>
+      <p class="note" id="hdHint" hidden></p>
+      <div id="s-mix"></div>
+      <h3>Looks</h3>
+      <div class="looks" id="looks"></div>
+      <div id="s-look" style="margin-top:14px"></div>
+    </section>
+
+    <section class="tab" id="tab-adjust" hidden>
+      <h2>Adjust</h2>
+      <figure class="viz"><canvas id="histo" aria-label="RGB histogram of the edited photo"></canvas></figure>
+      <h3>Light</h3><div id="g-light"></div>
+      <h3>Color</h3><div id="g-color"></div>
+      <h3>Detail</h3><div id="g-detail"></div>
+      <h3>Effects</h3><div id="g-fx"></div>
+      <h3>Tone curve <button type="button" id="btnCurveReset">Reset curve</button></h3>
+      <figure class="viz"><canvas id="curve" aria-label="Tone curve. Drag points to reshape, double-click a point to remove it"></canvas></figure>
+      <p class="note">Drag the line to add a point. Double-click a point to remove it</p>
+    </section>
+
+    <section class="tab" id="tab-crop" hidden>
+      <h2>Crop and rotate</h2>
+      <div class="chips" id="aspects" role="group" aria-label="Crop ratio"></div>
+      <h3>Turn</h3>
+      <div class="tools">
+        <button class="btn" id="btnRotL" type="button"><svg><use href="#i-rotl"/></svg>Rotate left</button>
+        <button class="btn" id="btnRotR" type="button"><svg><use href="#i-rotr"/></svg>Rotate right</button>
+        <button class="btn" id="btnFlipH" type="button"><svg><use href="#i-fliph"/></svg>Flip sideways</button>
+        <button class="btn" id="btnFlipV" type="button"><svg><use href="#i-flipv"/></svg>Flip upside down</button>
+      </div>
+      <div class="row" style="margin-top:22px">
+        <button class="btn primary" id="btnCropDone" type="button">Apply crop</button>
+        <button class="btn" id="btnCropReset" type="button">Reset crop</button>
+      </div>
+      <p class="note">Drag the corners or the box itself. Leaving this tab also applies the crop. Undo brings it back</p>
+    </section>
+
+    <section class="tab" id="tab-upscale" hidden>
+      <h2>Upscale</h2>
+      <div class="seg" role="radiogroup" aria-label="Output size">
+        <label><input type="radio" name="scale" value="1" checked><span>Original</span></label>
+        <label><input type="radio" name="scale" value="2"><span>2&times;</span></label>
+        <label><input type="radio" name="scale" value="4"><span>4&times;</span></label>
+      </div>
+      <div class="seg" id="segMethod" role="radiogroup" aria-label="Upscaling method" hidden>
+        <label><input type="radio" name="method" value="standard" checked><span>Standard</span></label>
+        <label><input type="radio" name="method" value="ai"><span>AI</span></label>
+      </div>
+      <p class="outsize" id="outSize"></p>
+      <p class="note" id="sizeNote" hidden></p>
+      <button class="btn primary wide" id="btnAI" type="button" style="margin-top:14px" hidden><svg><use href="#i-spark"/></svg>Run AI upscale</button>
+    </section>
+
+    <section class="tab" id="tab-export" hidden>
+      <h2>Export</h2>
+      <div class="seg" role="radiogroup" aria-label="File format">
+        <label><input type="radio" name="fmt" value="jpg" checked><span>JPG</span></label>
+        <label><input type="radio" name="fmt" value="png"><span>PNG</span></label>
+        <label><input type="radio" name="fmt" value="webp"><span>WebP</span></label>
+      </div>
+      <div id="s-quality" style="margin-top:12px"></div>
+      <label class="field">Longest side
+        <select id="expLimit">
+          <option value="0">Full size</option>
+          <option value="4096">4096 px</option>
+          <option value="2048">2048 px</option>
+          <option value="1600">1600 px</option>
+          <option value="1080">1080 px</option>
+        </select>
+      </label>
+      <p class="outsize" id="expSize"></p>
+      <button class="btn primary wide" id="btnDownload" type="button" style="margin-top:16px"><svg><use href="#i-down"/></svg>Download photo</button>
+      <div class="row">
+        <button class="btn" id="btnCopy" type="button"><svg><use href="#i-copy"/></svg>Copy image</button>
+      </div>
+      <div id="batchBox" hidden>
+        <h3>All photos</h3>
+        <button class="btn wide" id="btnZip" type="button"><svg><use href="#i-stack"/></svg><span id="zipLabel">Download all as ZIP</span></button>
+        <button class="btn wide" id="btnSync" type="button" style="margin-top:8px"><svg><use href="#i-sync"/></svg>Copy these edits to all photos</button>
+        <p class="note">Photos you have not opened yet get Auto enhance. Crop and upscale stay per photo</p>
+      </div>
+    </section>
+  </aside>
+
+  <nav class="rail" id="rail" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" data-tab="enhance" aria-selected="true"><svg><use href="#i-spark"/></svg>Enhance</button>
+    <button type="button" role="tab" data-tab="adjust" aria-selected="false"><svg><use href="#i-sliders"/></svg>Adjust</button>
+    <button type="button" role="tab" data-tab="crop" aria-selected="false"><svg><use href="#i-crop"/></svg>Crop</button>
+    <button type="button" role="tab" data-tab="upscale" aria-selected="false"><svg><use href="#i-expand"/></svg>Upscale</button>
+    <button type="button" role="tab" data-tab="export" aria-selected="false"><svg><use href="#i-down"/></svg>Export</button>
+  </nav>
+</main>
+
+<div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="dropveil">Drop to open</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<dialog id="keys" aria-labelledby="keysTitle">
+  <h2 id="keysTitle">Keyboard shortcuts</h2>
+  <dl class="keys">
+    <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo</dd>
+    <dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></dt><dd>Redo</dd>
+    <dt><kbd>\</kbd></dt><dd>Hold to see the original</dd>
+    <dt><kbd>S</kbd></dt><dd>Split view on or off</dd>
+    <dt><kbd>0</kbd> <kbd>1</kbd></dt><dd>Fit to screen, 100%</dd>
+    <dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Zoom in, zoom out</dd>
+    <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous photo, next photo</dd>
+    <dt><kbd>Ctrl</kbd> <kbd>S</kbd></dt><dd>Download photo</dd>
+    <dt><kbd>Ctrl</kbd> <kbd>O</kbd></dt><dd>Open photos</dd>
+  </dl>
+  <form method="dialog"><button class="btn wide" type="submit">Close</button></form>
+</dialog>
+
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
