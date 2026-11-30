@@ -21,21 +21,6 @@ It is made only of HTML, CSS and JavaScript files. There is no server code, no d
 
 <img width="2880" height="1800" alt="glint-editor" src="https://github.com/user-attachments/assets/f58eb1a3-654a-4546-ae6d-fe860a4eeb07" />
 
-
-## Put it on GitHub Pages
-
-1. Create a new repository on GitHub.
-2. Upload everything in this folder to the top level of the repository. `index.html` must sit at the top, next to the `css`, `js` and `assets` folders.
-3. In the repository, open **Settings**, then **Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Choose the `main` branch and the `/ (root)` folder, then press **Save**.
-5. After a minute or two the site is live at `https://<your-username>.github.io/<repository-name>/`.
-
-Nothing has to be installed or built. To update the site later, replace the files in the repository.
-
-## Run it on your computer
-
-Double-click `index.html`. Everything works from a folder, including AI enhance, and no internet connection is needed.
-
 ## Folders
 
 ```
