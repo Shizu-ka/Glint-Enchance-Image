@@ -20,7 +20,7 @@ It is made only of HTML, CSS and JavaScript files. There is no server code, no d
 - **Batch work.** Open many photos, copy edits from one to the others, download everything as one ZIP.
 - **Export.** JPG, PNG or WebP, with a quality setting and an optional size limit. Copy to clipboard also works.
 
-<img width="2880" height="1800" alt="glint-editor" src="https://github.com/user-attachments/assets/f58eb1a3-654a-4546-ae6d-fe860a4eeb07" />
+<img width="2880" height="1800" alt="glint-editor" src="https://github.com/user-attachments/assets/d7c66edd-e75d-45b9-850b-26785e679b7a" />
 
 ## AI models
 
